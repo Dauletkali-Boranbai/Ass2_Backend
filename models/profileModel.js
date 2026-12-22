@@ -23,6 +23,9 @@ const getAll = () => profiles;
 
 const getById = (id) => profiles.find((profile) => profile.id === id);
 
+const getByEmail = (email) =>
+  profiles.find((profile) => profile.email.toLowerCase() === email.toLowerCase());
+
 const create = (data) => {
   const profile = { id: nextId++, ...data };
   profiles.push(profile);
@@ -43,4 +46,4 @@ const remove = (id) => {
   return profile;
 };
 
-module.exports = { getAll, getById, create, update, remove };
+module.exports = { getAll, getById, getByEmail, create, update, remove };
