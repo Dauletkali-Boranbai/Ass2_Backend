@@ -29,7 +29,7 @@ The server listens on http://localhost:3000. Data is stored in a JavaScript arra
 | `middleware/logger.js` | Prints the method, URL and status of every request |
 | `middleware/validateId.js` | Checks that `:id` is a positive integer |
 | `middleware/validateProfile.js` | Checks the request body before create and update |
-| `postman/` | Postman collection with 13 requests and tests |
+| `postman/` | Postman collection with 15 requests and tests |
 
 Path of a request:
 
@@ -45,8 +45,8 @@ Postman → logger → express.json() → route → validation → controller �
 |---|---|---|---|---|
 | GET | `/api/profiles` | Retrieve all profiles | 200 | – |
 | GET | `/api/profiles/:id` | Retrieve one profile | 200 | 400, 404 |
-| POST | `/api/profiles` | Create a profile | 201 | 400 |
-| PUT | `/api/profiles/:id` | Update a profile | 200 | 400, 404 |
+| POST | `/api/profiles` | Create a profile | 201 | 400, 409 |
+| PUT | `/api/profiles/:id` | Update a profile | 200 | 400, 404, 409 |
 | DELETE | `/api/profiles/:id` | Delete a profile | 200 | 400, 404 |
 
 Any endpoint returns 500 if an unexpected server error happens.
@@ -75,6 +75,8 @@ Example body for POST and PUT:
 ```
 
 PUT replaces the whole profile, so it needs all required fields. If `skills` is not sent, it becomes empty. The `id` always comes from the URL and cannot be changed through the body.
+
+Each email can belong to only one profile. The comparison ignores letter case. If the email is already used by another profile, POST and PUT return 409 Conflict.
 
 ### Error format
 
@@ -181,4 +183,4 @@ For this test, `throw new Error('Test error')` was temporarily added to `getProf
 
 ## Summary and reflection
 
-The work went from the inside out: first the model, then the controller and routes, then validation and error handling, and finally the Postman tests. The main idea of the assignment is separation of concerns: each layer has one job, so a change in one layer does not break the others. An important detail is that in Express 5 `req.body` is `undefined` when a request has no JSON body, so the validation middleware must handle this case to return 400 instead of 500. Possible improvements are a database instead of an array and a check for duplicate emails.
+The work went from the inside out: first the model, then the controller and routes, then validation and error handling, and finally the Postman tests. The main idea of the assignment is separation of concerns: each layer has one job, so a change in one layer does not break the others. An important detail is that in Express 5 `req.body` is `undefined` when a request has no JSON body, so the validation middleware must handle this case to return 400 instead of 500. A possible improvement is a database instead of an array.
