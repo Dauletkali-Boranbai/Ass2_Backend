@@ -198,4 +198,10 @@ For this test, `throw new Error('Test error')` was temporarily added to `getProf
 
 ## Summary and reflection
 
-The work went from the inside out: first the model, then the controller and routes, then validation and error handling, and finally the Postman tests. The main idea of the assignment is separation of concerns: each layer has one job, so a change in one layer does not break the others. An important detail is that in Express 5 `req.body` is `undefined` when a request has no JSON body, so the validation middleware must handle this case to return 400 instead of 500. A possible improvement is a database instead of an array.
+In this assignment I worked with a REST API for portfolio profiles built with Node.js and Express. The project uses the MVC pattern: the model stores the data, the controller handles requests and responses, and the routes connect URLs to controller functions.
+
+At first I was confused when I opened `http://localhost:3000` and saw `Route GET / not found`. Then I understood that this is correct, because the API only has routes under `/api/profiles`, and all other addresses return 404.
+
+I also learned how status codes are used: 400 for invalid data, 404 for a missing profile, 409 for an email that is already used, and 500 for a server error.
+
+The data is stored in an array, so it is lost after a restart. The next improvement would be to connect a database.
