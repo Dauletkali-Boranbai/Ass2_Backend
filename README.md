@@ -29,7 +29,7 @@ The server listens on http://localhost:3000. Data is stored in a JavaScript arra
 | `middleware/logger.js` | Prints the method, URL and status of every request |
 | `middleware/validateId.js` | Checks that `:id` is a positive integer |
 | `middleware/validateProfile.js` | Checks the request body before create and update |
-| `postman/` | Postman collection with 15 requests and tests |
+| `postman/` | Postman collection with 16 requests and tests |
 
 Path of a request:
 
@@ -44,6 +44,7 @@ Postman → logger → express.json() → route → validation → controller �
 | Method | Endpoint | Description | Success | Errors |
 |---|---|---|---|---|
 | GET | `/api/profiles` | Retrieve all profiles | 200 | – |
+| GET | `/api/profiles?skill=express` | Retrieve profiles with this skill | 200 | – |
 | GET | `/api/profiles/:id` | Retrieve one profile | 200 | 400, 404 |
 | POST | `/api/profiles` | Create a profile | 201 | 400, 409 |
 | PUT | `/api/profiles/:id` | Update a profile | 200 | 400, 404, 409 |
@@ -77,6 +78,8 @@ Example body for POST and PUT:
 PUT replaces the whole profile, so it needs all required fields. If `skills` is not sent, it becomes empty. The `id` always comes from the URL and cannot be changed through the body.
 
 Each email can belong to only one profile. The comparison ignores letter case. If the email is already used by another profile, POST and PUT return 409 Conflict.
+
+The optional `skill` query parameter filters the list. It must match the whole skill name, and letter case is ignored. If no profile matches, the response is an empty array.
 
 ### Error format
 
@@ -141,6 +144,10 @@ To repeat the tests, import `postman/portfolio-api.postman_collection.json`, sta
 
 ![Delete profile](screenshots/05-delete.jpg)
 
+**GET /api/profiles?skill=express — 200 OK**
+
+![Filter by skill](screenshots/17-filter-by-skill.jpg)
+
 ### Step 6. Postman: invalid requests
 
 **POST with missing fields and a wrong email — 400 Bad Request**
@@ -174,6 +181,14 @@ To repeat the tests, import `postman/portfolio-api.postman_collection.json`, sta
 **Unknown route — 404 Not Found**
 
 ![Unknown route](screenshots/13-unknown-route.jpg)
+
+**POST with a used email — 409 Conflict**
+
+![Create with a used email](screenshots/15-create-used-email.jpg)
+
+**PUT with a used email — 409 Conflict**
+
+![Update with a used email](screenshots/16-update-used-email.jpg)
 
 **Unexpected server error — 500 Internal Server Error**
 
