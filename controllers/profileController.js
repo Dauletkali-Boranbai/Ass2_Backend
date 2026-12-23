@@ -15,7 +15,10 @@ const sendEmailTaken = (res, email) =>
   res.status(409).json({ error: `Email ${email} is already used by another profile` });
 
 exports.getProfiles = (req, res) => {
-  res.status(200).json(Profile.getAll());
+  const { skill } = req.query;
+  const profiles = typeof skill === 'string' ? Profile.getBySkill(skill) : Profile.getAll();
+
+  res.status(200).json(profiles);
 };
 
 exports.getProfile = (req, res) => {

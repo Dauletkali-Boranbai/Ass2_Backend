@@ -561,6 +561,41 @@
           }
         }
       }
+    },
+    {
+      "name": "16 Filter profiles by skill",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Only matching profiles are returned', () => { const list = pm.response.json(); pm.expect(list).to.have.lengthOf(1); pm.expect(list[0].skills).to.include('Express'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/profiles?skill=express",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "profiles"
+          ],
+          "query": [
+            {
+              "key": "skill",
+              "value": "express"
+            }
+          ]
+        }
+      }
     }
   ],
   "variable": [
